@@ -84,11 +84,11 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);overflow:hid
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="hud">
-  <div class="row"><div id="score" class="pill"><b id="sv">0</b> мин без сбоев</div><div id="auto" class="pill">⚡ Авто<span id="dots"></span></div></div>
+  <div class="row"><div id="score" class="pill"><b id="sv">0</b> <span data-t>мин без сбоев</span></div><div id="auto" class="pill"><span data-t>⚡ Авто</span><span id="dots"></span></div></div>
   <div class="row"><div id="country" class="pill"><span id="cf"></span> <span id="cn"></span><span class="bn" id="cb"></span></div></div>
 </div>
-<button id="snd" class="pill" tabindex="-1" aria-label="Звук" style="display:none">🔊</button>
-<div id="label">⚡ Авто</div>
+<button id="snd" class="pill" tabindex="-1" aria-label="Звук" data-t-aria style="display:none">🔊</button>
+<div id="label" data-t>⚡ Авто</div>
 <div id="toast"></div>
 <div id="banner"><div><span class="f" id="bf"></span><span class="n" id="bn"></span></div><div class="s" id="bs"></div><div class="j" id="bj"></div></div>
 <div id="flashRed"></div>
@@ -98,39 +98,40 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);overflow:hid
     <path d="M148 520V262A172 172 0 0 1 492 262V520Z" fill="#FFF3DC"/><path d="M180 520V310A140 140 0 0 1 460 310V520Z" fill="#0F1219"/>
     <path d="M208 520V352A112 112 0 0 1 432 352V520Z" fill="#FFF3DC"/><path d="M232 520V388A88 88 0 0 1 408 388V520Z" fill="#0F1219"/>
     <path d="M260 520V430A60 60 0 0 1 380 430V520Z" fill="#FFB020"/></svg>
-  <h1>Убеги от блокировки</h1>
-  <p>Дорогу перекрывают — прыгайте, проскальзывайте, меняйте полосу. <b class="sun">⚡&nbsp;Авто</b> подскажет, а если не успеете — вытащит вас сам.</p>
-  <p>Собирайте арки: каждые пять заряжают ⚡&nbsp;Авто. По пути — шесть стран.</p>
+  <h1 data-t>Убеги от блокировки</h1>
+  <p data-t>Дорогу перекрывают — прыгайте, проскальзывайте, меняйте полосу. <b class="sun">⚡&nbsp;Авто</b> подскажет, а если не успеете — вытащит вас сам.</p>
+  <p data-t>Собирайте арки: каждые пять заряжают ⚡&nbsp;Авто. По пути — шесть стран.</p>
   <p class="route" id="route"></p>
   <div class="lb" id="lbs"></div>
-  <div class="keys"><span><b>↑</b>прыжок</span><span><b>↓</b>проскользнуть</span><span><b>← →</b>полоса</span></div>
-  <p class="keys2">на телефоне — смахните в нужную сторону</p>
-  <button class="btn" id="go">Начать</button>
+  <div class="keys"><span data-t><b>↑</b>прыжок</span><span data-t><b>↓</b>проскользнуть</span><span data-t><b>← →</b>полоса</span></div>
+  <p class="keys2" data-t>на телефоне — смахните в нужную сторону</p>
+  <button class="btn" id="go" data-t>Начать</button>
   <div class="foot">Arka · <a href="https://t.me/ArkaPassBot?start=src_igra" target="_blank" rel="noopener">@ArkaPassBot</a></div>
 </div>
 
 <div id="over" class="card" hidden>
-  <div class="why">Упёрлись в блокировку</div>
+  <div class="why" data-t>Упёрлись в блокировку</div>
   <div class="joke" id="oj"></div>
   <div class="num" id="ov">0</div>
-  <div class="unit" id="ou">минут без сбоев</div>
+  <div class="unit" id="ou" data-t>минут без сбоев</div>
   <div class="lb" id="lbo"></div>
-  <button class="btn" id="save" hidden>🏆 Записать в таблицу</button>
+  <button class="btn" id="save" hidden data-t>🏆 Записать в таблицу</button>
   <p class="lbh" id="lbh"></p>
   <div class="brand">Arka</div>
-  <p>В Arka свободную дорогу выбирает ⚡&nbsp;Авто — нажимать ничего не нужно.</p>
+  <p data-t>В Arka свободную дорогу выбирает ⚡&nbsp;Авто — нажимать ничего не нужно.</p>
   <a class="bot" href="https://t.me/ArkaPassBot?start=src_igra" target="_blank" rel="noopener">@ArkaPassBot</a>
-  <button class="btn" id="again">Ещё раз</button>
-  <button class="btn ghost" id="share">Поделиться с другом</button>
+  <button class="btn" id="again" data-t>Ещё раз</button>
+  <button class="btn ghost" id="share" data-t>Поделиться с другом</button>
 </div>
 
-<div id="title"><div class="t">Опять всё<br><span class="sun">перекрыли?</span></div></div>
+<div id="title"><div class="t" data-t>Опять всё<br><span class="sun">перекрыли?</span></div></div>
 <div id="cap"></div><div id="flags"></div>
-<div id="end"><div class="t">Побейте рекорд<br><span class="sun">Арчи</span></div><div class="b" id="endBot">Играть — <span class="sun">@ArkaPassBot</span></div><div class="s">Закроют дорогу — откроем другую.</div></div>
+<div id="end"><div class="t" data-t>Побейте рекорд<br><span class="sun">Арчи</span></div><div class="b" id="endBot" data-t>Играть — <span class="sun">@ArkaPassBot</span></div><div class="s" data-t>Закроют дорогу — откроем другую.</div></div>
 
 <script src="three.min.js"></script>
 <script src="content.js"></script>
 <script src="world.js"></script>
+<script src="i18n.js"></script>
 <script src="rounded-box.js"></script>
 <script src="archi.js"></script>
 <script src="runner.js"></script>
@@ -348,8 +349,8 @@ const puddleTex=cnv(256,560,(g,w,h)=>{g.clearRect(0,0,w,h);const r=g.createRadia
   g.save();g.translate(w/2,h*.36);g.fillStyle='#FFF3DC';g.strokeStyle='#FFF3DC';g.lineWidth=7;
   g.beginPath();g.ellipse(-8,34,62,16,0,0,Math.PI*2);g.fill();g.beginPath();for(let a=0;a<12;a+=.2){const rad=4+a*3.6;g.lineTo(-6+Math.cos(a)*rad,-6+Math.sin(a)*rad)}g.stroke();
   g.beginPath();g.moveTo(44,22);g.lineTo(58,-12);g.moveTo(52,22);g.lineTo(72,-6);g.stroke();g.restore();
-  g.fillStyle='#FFF3DC';g.textAlign='center';g.textBaseline='middle';g.font=`800 40px ${FONT}`;g.fillText('Замедление',w/2,h*.62);
-  g.font=`700 24px ${FONT}`;g.globalAlpha=.8;g.fillText('прыгайте',w/2,h*.7);g.globalAlpha=1});
+  g.fillStyle='#FFF3DC';g.textAlign='center';g.textBaseline='middle';g.font=`800 40px ${FONT}`;g.fillText(T('Замедление'),w/2,h*.62);
+  g.font=`700 24px ${FONT}`;g.globalAlpha=.8;g.fillText(T('прыгайте'),w/2,h*.7);g.globalAlpha=1});
 const puddleMat=basic(0xFFFFFF,{map:puddleTex,transparent:true,depthWrite:false});
 const puddleGeo=new THREE.PlaneGeometry(1.5,3.3).rotateX(-Math.PI/2);
 function makePuddle(){const g=new THREE.Group();const m=new THREE.Mesh(puddleGeo,puddleMat);m.position.y=.07;g.add(m);g.userData={hd:1.45,blinks:[]};return g}
@@ -444,7 +445,7 @@ function spawnRow(D){
   // бонус страны — один раз за въезд, на втором ряду
   const fr=free.length?free:[S.prevSafe];
   if(C.bonus==='cake'&&!S.visit.cake&&S.rows>=1){S.visit.cake=1;addItem('cake',fr[Math.floor(r()*fr.length)],D-gapM*.45)}
-  if(C.bonus==='tea'&&!S.visit.tea&&S.rows>=1){S.visit.tea=1;addItem('tea',fr[Math.floor(r()*fr.length)],D-gapM*.45,{toast:'Время чая: ловите чашку'})}
+  if(C.bonus==='tea'&&!S.visit.tea&&S.rows>=1){S.visit.tea=1;addItem('tea',fr[Math.floor(r()*fr.length)],D-gapM*.45,{toast:T('Время чая: ловите чашку')})}
   S.rows++;
 }
 function laneTo(to,d,auto){S.lc={x0:S.x,to,t0:S.T,d};if(!auto){S.lcFrom=S.lane;S.lcT=S.T}S.lane=to}
@@ -643,7 +644,7 @@ function draw(){
   setText(dots,'dots',[0,1,2].map(i=>`<i class="${i<S.charges?'on':''}"></i>`).join(''),true);
   const C=COUNTRIES[S.cIdx];
   setText($('#cf'),'cf',C.flag); setText($('#cn'),'cn',C.name);
-  setText($('#cb'),'cb',S.tripT>0?'· Кексик '+Math.ceil(S.tripT):S.shieldT>0?'· Чай '+Math.ceil(S.shieldT):C.bonus==='big'&&S.mode==='play'?'· арки ×2':'');
+  setText($('#cb'),'cb',S.tripT>0?T('· Кексик ')+Math.ceil(S.tripT):S.shieldT>0?T('· Чай ')+Math.ceil(S.shieldT):C.bonus==='big'&&S.mode==='play'?T('· арки ×2'):'');
   const ta=seg(t,S.toast.t,S.toast.t+.12)*(1-seg(t,S.toast.t+S.toast.dur-.3,S.toast.t+S.toast.dur));
   if(ta>0)setText(toast,'toast',S.toast.html,true);
   toast.style.opacity=ta; toast.style.transform=`translateX(-50%) translateY(${(1-ease(ta))*-12}px)`;
@@ -653,7 +654,7 @@ function draw(){
   if(over){
     red.style.opacity=.45*(1-seg(t,S.deadT,S.deadT+.5));
     if(t-S.deadT>.9&&$('#over').hidden){const n=score();$('#ov').textContent=n;
-      $('#ou').textContent=plural(n,['минута','минуты','минут'])+' без сбоев';onOver(n);$('#oj').textContent=COUNTRIES[S.deathC].crash||'';$('#over').hidden=false}
+      $('#ou').textContent=T.minutes(n);  /* 30.11: на языке игры (i18n.js) */onOver(n);$('#oj').textContent=COUNTRIES[S.deathC].crash||'';$('#over').hidden=false}
   }else red.style.opacity=0;
 }
 $('#route').textContent=COUNTRIES.map(c=>c.flag).join(' → ');
@@ -730,12 +731,12 @@ const LB=(()=>{try{const m=location.hash.match(/lb=([A-Za-z0-9_-]+)/);if(!m)retu
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let SESSION_BEST=0;
 function lbHTML(n){if(!LB||!LB.t||!LB.t.length)return '';const md=['🥇','🥈','🥉'];
-  return '🏆 '+LB.t.slice(0,n).map((r,i)=>`${md[i]||(i+1)+'.'} ${esc(r[0])} — <b>${r[1]}</b>`).join(' · ')+(LB.r?`<br>Вы: ${LB.r}-е место, рекорд <b>${LB.b}</b>`:'')}
+  return '🏆 '+LB.t.slice(0,n).map((r,i)=>`${md[i]||(i+1)+'.'} ${esc(r[0])} — <b>${r[1]}</b>`).join(' · ')+(LB.r?'<br>'+T('Вы: {place}-е место, рекорд {best}').replace('{place}',LB.r).replace('{best}',`<b>${LB.b}</b>`):'')}
 function onOver(n){SESSION_BEST=Math.max(SESSION_BEST,n);$('#lbo').innerHTML=lbHTML(3);const w=tg();
   const canSave=!!(w&&!w.initData&&typeof w.sendData==='function');$('#save').hidden=!canSave;
-  $('#save').textContent=`🏆 Записать в таблицу: ${SESSION_BEST}`;
-  $('#lbh').innerHTML=canSave?'':(w?'Чтобы попасть в таблицу рекордов, откройте игру кнопкой «🎮 Играть» под полем ввода в боте.'
-    :'Таблица рекордов — в <a href="https://t.me/ArkaPassBot?start=src_igra" target="_blank" rel="noopener">@ArkaPassBot</a>: играйте оттуда.')}
+  $('#save').textContent=T('🏆 Записать в таблицу')+`: ${SESSION_BEST}`;
+  $('#lbh').innerHTML=canSave?'':(w?T('Чтобы попасть в таблицу рекордов, откройте игру кнопкой «🎮 Играть» под полем ввода в боте.')
+    :T('Таблица рекордов — в <a href="https://t.me/ArkaPassBot?start=src_igra" target="_blank" rel="noopener">@ArkaPassBot</a>: играйте оттуда.'))}
 $('#lbs').innerHTML=lbHTML(3);
 $('#save').onclick=()=>{const w=tg();if(w&&w.sendData)w.sendData(JSON.stringify({s:SESSION_BEST,v:2}))};
 {const s=document.createElement('script');s.src='telegram-web-app.js'; /* копия с telegram.org: из России telegram.org открывается не везде */s.async=true;
@@ -743,11 +744,11 @@ $('#save').onclick=()=>{const w=tg();if(w&&w.sendData)w.sendData(JSON.stringify(
     if(w.setHeaderColor)w.setHeaderColor('#0F1219');if(w.setBackgroundColor)w.setBackgroundColor('#0F1219')}catch(e){}};
   document.head.appendChild(s)}
 $('#share').onclick=()=>{
-  const text=`Продержался ${$('#ov').textContent} ${$('#ou').textContent} в «Убеги от блокировки». Побьёте?`;
+  const text=T('Продержался {n} в «Убеги от блокировки». Побьёте?').replace('{n}',`${$('#ov').textContent} ${$('#ou').textContent}`);
   const u='https://t.me/share/url?url='+encodeURIComponent(GAME_URL)+'&text='+encodeURIComponent(text);
   const w=tg();
   if(w)w.openTelegramLink(u);
-  else if(navigator.share)navigator.share({title:'Убеги от блокировки',text,url:GAME_URL}).catch(()=>{});
+  else if(navigator.share)navigator.share({title:T('Убеги от блокировки'),text,url:GAME_URL}).catch(()=>{});
   else location.href=u;
 };
 // клавиатура
